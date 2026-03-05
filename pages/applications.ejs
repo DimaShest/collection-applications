@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+    />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3"
+      crossorigin="anonymous"
+    />
+    <title>Список заявок</title>
+  </head>
+  <body>
+    <%- include('./partials/user-header') %>
+
+    <div class="container" style="width: 804px">
+      <h6 class="my-2">Поиск по проблеме:</h6>
+      <div class="d-flex my-2">
+        <div class="form-outline w-100">
+          <input
+            type="text"
+            name="search"
+            id="search-field"
+            class="form-control form-control-sm"
+            value=""
+          />
+        </div>
+        <button id="search-btn" class="btn btn-primary btn-sm ms-2">
+          Поиск
+        </button>
+      </div>
+      <h6 class="my-2">Сортировка по:</h6>
+      <select class="form-select form-select-sm mb-3" id="sort-select">
+        <option selected value="createdAt">Дате и времени</option>
+        <option value="clientName">ФИО</option>
+        <option value="phone">Номеру телефона</option>
+        <option value="problem">Проблеме</option>
+      </select>
+      <div class="d-flex justify-content-center py-3">
+        <h3>Список заявок</h3>
+      </div>
+
+      <% if (applications.length) { %>
+      <div class="column d-flex justify-content-center">
+        <ul class="list-group">
+          <li
+            class="list-group-item d-flex justify-content-between align-items-center"
+          >
+            <span style="width: 200px">Дата и время отправки</span>
+            <span style="width: 200px">ФИО</span>
+            <span style="width: 200px">Номер телефона</span>
+            <span style="width: 200px">Проблема</span>
+          </li>
+          <div id="application-row">
+            <% for (let i = 0; i < applications.length; i++) { %>
+            <li
+              class="list-group-item d-flex justify-content-between align-items-center"
+            >
+              <span style="width: 200px"><%= applications[i].createdAt %></span>
+              <span style="width: 200px"
+                ><%= applications[i].clientName %></span
+              >
+              <span style="width: 200px"><%= applications[i].phone %></span>
+              <span style="width: 200px"><%= applications[i].problem %></span>
+            </li>
+            <% } %>
+          </div>
+        </ul>
+      </div>
+      <% } else { %>
+      <div class="d-flex justify-content-center py-3">
+        <p class="mx-auto">Заявки отсутствуют!</p>
+      </div>
+      <% } %>
+    </div>
+
+    <div class="d-flex justify-content-center py-3">
+      <% if (pagination.prevPage) { %>
+      <button id="prev-page-btn" class="btn btn-primary btn-sm ms-2">
+        Предыдущая страница
+      </button>
+      <% } else { %>
+      <button id="prev-page-btn" class="btn btn-primary btn-sm ms-2" disabled>
+        Предыдущая страница
+      </button>
+      <% } %>
+      <button
+        id="cur-page-btn"
+        class="btn btn-primary btn-sm ms-2"
+        disabled="true"
+      >
+        Текущая страница: <%= pagination.page %>
+      </button>
+      <% if (pagination.nextPage) { %>
+      <button id="next-page-btn" class="btn btn-primary btn-sm ms-2">
+        Следующая страница
+      </button>
+      <% } else { %>
+      <button id="next-page-btn" class="btn btn-primary btn-sm ms-2" disabled>
+        Следующая страница
+      </button>
+      <% } %>
+    </div>
+
+    <script src="/applications.js"></script>
+  </body>
+</html>
